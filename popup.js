@@ -8,15 +8,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   const url = tab.url;
   const markdownLink = `[${title}](${url})`;
 
+  preview.textContent = markdownLink;
+  previewPlain.value = `${title}\n${url}`;
+
   const autoResize = (textarea) => {
     textarea.style.height = 'auto';
     textarea.style.height = textarea.scrollHeight + 'px';
   };
 
-  preview.textContent = markdownLink;
-  previewPlain.value = `${title}\n${url}`;
-
   autoResize(previewPlain);
+
+  const selectAllContent = (element) => {
+    if (element.tagName === 'TEXTAREA') {
+      element.select();
+    } else {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  };
+
+  preview.addEventListener('click', () => selectAllContent(preview));
+  previewPlain.addEventListener('click', () => selectAllContent(previewPlain));
 
   copyBtn.addEventListener('click', async () => {
     await navigator.clipboard.writeText(markdownLink);
