@@ -8,8 +8,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const url = tab.url;
   const markdownLink = `[${title}](${url})`;
 
+  const autoResize = (textarea) => {
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+  };
+
   preview.textContent = markdownLink;
   previewPlain.value = `${title}\n${url}`;
+
+  autoResize(previewPlain);
 
   copyBtn.addEventListener('click', async () => {
     await navigator.clipboard.writeText(markdownLink);
